@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeDocs Premium - Email Attachment Edition</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons & Deps -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://unpkg.com/docx@7.1.0/build/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.4), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.4), transparent 25%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-highlight: rgba(255, 255, 255, 0.2);
+            --primary: #38bdf8;
+            --secondary: #a855f7;
+            --accent: #f472b6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-glow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        #app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
+            padding: 2rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--glass-highlight);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .title-gradient {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-sm);
+            width: 100%;
+            font-family: inherit;
+            margin-bottom: 1rem;
+        }
+
+        .glass-button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .glass-button.secondary {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-md);
+            background: var(--primary);
+            color: white;
+            transform: translateY(150%);
+            transition: transform 0.3s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+            z-index: 1000;
+        }
+
+        #toast.show {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    <div id="toast">Message envoyé !</div>
+
+    <script>
+        // --- CONFIG ---
+        const EMAILJS_CONFIG = {
+            publicKey: 'ucYOGR31NA8RWtdph',
+            serviceId: 'service_default', // À adapter si besoin
+            templateId: 'template_default' // À adapter si besoin
+        };
+
+        (function () {
+            emailjs.init(EMAILJS_CONFIG.publicKey);
+        })();
+
+        // --- UTILS ---
+        const blobToBase64 = (blob) => {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const base64String = reader.result.split(',')[1];
+                    resolve(base64String);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        };
+
+        const showToast = (msg) => {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        };
+
+        // --- DATA ---
+        const TemplateService = {
+            templates: [
+                { id: 'note-cadrage', name: 'Note de Cadrage', format: 'docx', icon: 'file-text' },
+                { id: 'pres-copil', name: 'Présentation COPIL', format: 'pptx', icon: 'monitor' },
+                { id: 'planning', name: 'Planning Équipe', format: 'xlsx', icon: 'calendar' }
+            ],
+            getAll: () => TemplateService.templates,
+            getById: (id) => TemplateService.templates.find(t => t.id === id)
+        };
+
+        // --- GENERATORS ---
+        const Generators = {
+            docx: async (data) => {
+                const { Document, Packer, Paragraph, HeadingLevel } = window.docx;
+                const doc = new Document({
+                    sections: [{ children: [new Paragraph({ text: data.title, heading: HeadingLevel.TITLE })] }]
+                });
+                return await Packer.toBlob(doc);
+            },
+            pptx: async (data) => {
+                const pres = new PptxGenJS();
+                pres.addSlide().addText(data.title, { x: 1, y: 1, fontSize: 36 });
+                return await pres.write("blob");
+            },
+            xlsx: async (data) => {
+                const workbook = new ExcelJS.Workbook();
+                const sheet = workbook.addWorksheet('VibeDocs');
+                sheet.addRow(['Titre', data.title]);
+                const buffer = await workbook.xlsx.writeBuffer();
+                return new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+            }
+        };
+
+        // --- UI ---
+        const App = {
+            state: { view: 'dashboard', selectedId: null },
+
+            navigate(view, id = null) {
+                this.state.view = view;
+                this.state.selectedId = id;
+                this.render();
+            },
+
+            render() {
+                const app = document.getElementById('app');
+                if (this.state.view === 'dashboard') {
+                    app.innerHTML = `
+                        <header style="margin-bottom: 3rem;">
+                            <h1 class="title-gradient" style="font-size: 3rem;">VibeDocs</h1>
+                            <p style="color: var(--text-muted);">Génération et envoi de documents premium.</p>
+                        </header>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;" class="animate-fade-in">
+                            ${TemplateService.getAll().map(t => `
+                                <div class="glass-card" onclick="App.navigate('form', '${t.id}')">
+                                    <i data-lucide="${t.icon}" style="margin-bottom: 1rem; color: var(--primary);"></i>
+                                    <h3>${t.name}</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Format .${t.format.toUpperCase()}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    const t = TemplateService.getById(this.state.selectedId);
+                    app.innerHTML = `
+                        <div class="glass-panel animate-fade-in" style="max-width: 600px; margin: 2rem auto;">
+                            <button class="glass-button secondary" onclick="App.navigate('dashboard')" style="margin-bottom: 2rem;">Retour</button>
+                            <h2 style="margin-bottom: 1.5rem;">Cofiguration : ${t.name}</h2>
+                            <form id="gen-form">
+                                <label class="glass-label">Titre du document</label>
+                                <input type="text" name="title" class="glass-input" placeholder="Ex: Projet Vibe X" required>
+                                
+                                <div style="margin-top: 1rem; border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
+                                    <p style="font-size: 0.8rem; margin-bottom: 1rem; color: var(--secondary);">L'envoi par e-mail joindra le fichier .${t.format} généré.</p>
+                                    <button type="submit" class="glass-button" id="btn-submit">
+                                        <i data-lucide="mail"></i> Générer et Envoyer
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    `;
+                    document.getElementById('gen-form').addEventListener('submit', (e) => this.handleGenerate(e, t));
+                }
+                lucide.createIcons();
+            },
+
+            async handleGenerate(e, template) {
+                e.preventDefault();
+                const btn = document.getElementById('btn-submit');
+                btn.disabled = true;
+                btn.textContent = "Traitement...";
+
+                const data = Object.fromEntries(new FormData(e.target));
+                const filename = `${data.title.replace(/\s+/g, '_')}.${template.format}`;
+
+                try {
+                    // 1. Génération
+                    const blob = await Generators[template.format](data);
+
+                    // 2. Téléchargement local (pour preuve)
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    a.click();
+
+                    // 3. Envoi EmailJS (avec pièce jointe en Base64)
+                    const base64Content = await blobToBase64(blob);
+
+                    const templateParams = {
+                        to_email: 'arnaudpalatchi@gmail.com',
+                        from_name: 'VibeDocs Automator',
+                        document_name: filename,
+                        content_base64: base64Content // Votre template EmailJS doit avoir {{content_base64}}
+                    };
+
+                    await emailjs.send(
+                        EMAILJS_CONFIG.serviceId,
+                        EMAILJS_CONFIG.templateId,
+                        templateParams
+                    );
+
+                    showToast("Document généré et envoyé avec succès !");
+                    setTimeout(() => this.navigate('dashboard'), 2000);
+                } catch (err) {
+                    console.error(err);
+                    showToast("Erreur lors de l'envoi. Vérifiez la configuration EmailJS.");
+                    btn.disabled = false;
+                    btn.textContent = "Réessayer";
+                }
+            }
+        };
+
+        App.init();
+        App.render();
+    </script>
+</body>
+
+</html>

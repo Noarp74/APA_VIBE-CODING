@@ -1,0 +1,36 @@
+# Task: VibeDocs Implementation
+
+- [x] Project Research & Planning
+    - [x] Read [AGENTS.md](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/AGENTS.md) and explore existing `doc-generator` [/]
+    - [x] Create and refine [implementation_plan.md](file:///C:/Users/arnaud.palatchi/.gemini/antigravity/brain/f9259ddb-f5fb-46ee-8400-bcc91399353e/implementation_plan.md) [/]
+- [x] Core Logic & Generators
+    - [x] Implement [PdfGenerator.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/src/generators/PdfGenerator.js) using `jspdf` [/]
+    - [x] Integrate [PdfGenerator](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/src/generators/PdfGenerator.js#1-58) into [GeneratorFactory.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/src/generators/GeneratorFactory.js) [/]
+    - [x] Update [GeneratorFactory.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/src/generators/GeneratorFactory.js) email logic (Recipients & Content) [/]
+- [x] Template Expansion
+    - [x] Update [TemplateService.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/src/core/TemplateService.js) with new templates (Meeting Minutes, Functional Specs) [/]
+    - [x] Update existing templates for multi-format support [/]
+- [x] UI/UX Enhancements
+    - [x] Implement Auto-save in [GeneratorForm.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/src/components/GeneratorForm.js) [/]
+    - [x] Implement Preview in [GeneratorForm.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/src/components/GeneratorForm.js) [/]
+    - [x] Improve Dashboard visual quality and add History section [/]
+- [x] Verification & Testing
+    - [x] Verify PDF, Word, PPTX, and Excel export quality [/]
+    - [x] Test Auto-save persistence [/]
+    - [x] Final UI Polish [/]
+- [x] Phase 2: Professional Extensions
+    - [x] Implement Dark/Light Mode toggle [/]
+    - [x] Implement CSV/JSON Import system (Fixed Smart Parser) [/]
+    - [x] Build Dashboard Analytics section [/]
+- [x] Phase 3: Advanced UX
+    - [x] Implement Drag & Drop for reordering fields [/]
+    - [x] Add visual feedback for draggable elements [/]
+    - [x] Implement Custom Fields addition per template [/]
+    - [x] Persistence of custom fields definitions [/]
+- [x] Phase 4: Template Intelligence
+    - [x] Implement colorful status for COPIL Presentation [/]
+    - [x] Add symbolic warnings for "Rouge" status [/]
+    - [/] Refine Global Smart Import (Automated workflow) [/]
+        - [/] Create Scanning Result Modal on Dashboard [/]
+        - [ ] Add "Quick Generate" action [/]
+    - [x] Support .docx file reading for import [/]

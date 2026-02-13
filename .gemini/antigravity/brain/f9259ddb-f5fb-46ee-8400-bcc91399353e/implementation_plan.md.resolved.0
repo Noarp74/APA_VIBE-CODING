@@ -1,0 +1,70 @@
+# Implementation Plan - VibeDocs
+
+Developing a premium "Glassmorphism" web application for centralizing documentation and automatically generating professional documents in multiple formats (PDF, Word, PPTX, Excel).
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Email Integration Strategy**: Since the project is a client-side SPA (Single Page Application) without a dedicated backend specified, real email sending with attachments usually requires a service like EmailJS or a small backend proxy. For this plan, I will initially implement a "mock" email service or a `mailto:` link strategy unless a specific API is provided.
+> 
+> **Dependencies**: I will install `jspdf`, `docx`, `pptxgenjs`, and `exceljs`. Please confirm if you have any constraints on these libraries.
+
+## Proposed Changes
+
+### [Core Structure]
+
+#### [NEW] [index.html](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/index.html)
+Main entry point for the Vite application.
+
+#### [NEW] [package.json](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/package.json)
+Standard npm configuration with dependencies for document generation.
+
+---
+
+### [Design System]
+
+#### [NEW] [style.css](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/src/style.css)
+Global styles implementing the "Vibe" aesthetic:
+- Glassmorphism effects (backdrop-filter, transparency).
+- Neon gradients and aura backgrounds.
+- Responsive layout using CSS Grid/Flexbox.
+- Modern typography (Inter/Roboto).
+
+---
+
+### [Application Logic]
+
+#### [NEW] [main.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/src/main.js)
+App initialization, routing (simulated), and state management.
+
+#### [NEW] [DocGenerator.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/src/services/DocGenerator.js)
+Service using the **Factory Pattern** to handle different export formats:
+- `generatePDF()`
+- `generateWord()`
+- `generatePPTX()`
+- `generateExcel()`
+
+#### [NEW] [StorageService.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/src/services/StorageService.js)
+Handles `localStorage` persistence for "Auto-save" and document history.
+
+#### [NEW] [MailService.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/src/services/MailService.js)
+Logic for sending emails as described in requirements.
+
+---
+
+### [Templates]
+
+#### [NEW] [templates.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/src/data/templates.js)
+Definition of template structures, fields, and default values.
+
+## Verification Plan
+
+### Automated Tests
+- Run `npm run dev` to verify the dev server starts correctly.
+- Console logs will be used to verify data flow between forms and generator services.
+
+### Manual Verification
+1.  **UI Check**: Ensure the Glassmorphism theme looks "Premium" and matches the Vibe Coding spirit.
+2.  **Generation Test**: Generate a "Note de Cadrage" in Word and PDF format and verify it opens correctly.
+3.  **Persistence Test**: Refresh the page mid-saisie to ensure Auto-save works.
+4.  **Email Test**: Trigger the email function and verify the logic (or simulated output).

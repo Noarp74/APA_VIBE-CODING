@@ -1,0 +1,34 @@
+# Task: VibeDocs Implementation
+
+- [x] Project Research & Planning
+    - [x] Read `AGENTS.md` and explore existing `doc-generator` [/]
+    - [x] Create and refine `implementation_plan.md` [/]
+- [x] Core Logic & Generators
+    - [x] Implement `PdfGenerator.js` using `jspdf` [/]
+    - [x] Integrate `PdfGenerator` into `GeneratorFactory.js` [/]
+    - [x] Update `GeneratorFactory.js` email logic (Recipients & Content) [/]
+- [x] Template Expansion
+    - [x] Update `TemplateService.js` with new templates (Meeting Minutes, Functional Specs) [/]
+    - [x] Update existing templates for multi-format support [/]
+- [x] UI/UX Enhancements
+    - [x] Implement Auto-save in `GeneratorForm.js` [/]
+    - [x] Implement Preview in `GeneratorForm.js` [/]
+    - [x] Improve Dashboard visual quality and add History section [/]
+- [x] Verification & Testing
+    - [x] Verify PDF, Word, PPTX, and Excel export quality [/]
+    - [x] Test Auto-save persistence [/]
+    - [x] Final UI Polish [/]
+- [x] Phase 2: Professional Extensions
+    - [x] Implement Dark/Light Mode toggle [/]
+    - [x] Implement CSV/JSON Import system (Fixed Smart Parser) [/]
+    - [x] Build Dashboard Analytics section [/]
+- [x] Phase 3: Advanced UX
+    - [x] Implement Drag & Drop for reordering fields [/]
+    - [x] Add visual feedback for draggable elements [/]
+    - [x] Implement Custom Fields addition per template [/]
+    - [x] Persistence of custom fields definitions [/]
+- [ ] Phase 5: Semantic Intelligence (Smart Import V2)
+    - [/] Implement Semantic Context Detection (Scoring system) [/]
+    - [ ] Implement Fuzzy Field Mapping (Synonyms dictionary) [/]
+    - [ ] Add "Review & Generate" confirmation modal [/]
+    - [ ] Verify support for .doc, .xls, .ppt (text-based fallback) [/]

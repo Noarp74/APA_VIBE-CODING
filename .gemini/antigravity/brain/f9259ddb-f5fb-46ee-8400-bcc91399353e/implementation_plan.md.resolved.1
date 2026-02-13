@@ -1,0 +1,60 @@
+# Implementation Plan - VibeDocs
+
+Developing a premium "Glassmorphism" web application for centralizing documentation and automatically generating professional documents in multiple formats (PDF, Word, PPTX, Excel).
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Email Integration Strategy**: I will refine the existing `mailto:` implementation in [GeneratorFactory.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/src/generators/GeneratorFactory.js) to use the correct email addresses specified in [AGENTS.md](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/AGENTS.md) (To: `apalatchi@outlook.fr`, From/Context: `arnaudpalatchi@gmail.com`). 
+> 
+> **PDF Generation**: I will add a `PdfGenerator.js` using `jspdf` and integrate it into [GeneratorFactory.js](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/src/generators/GeneratorFactory.js).
+> 
+> **Template Expansion**: I will add the missing templates (Meeting Minutes, Functional Specs) and ensure existing templates support the required formats (e.g., Note de Cadrage in PDF).
+
+## Proposed Changes
+
+### [Core Structure]
+
+#### [MODIFY] [App.js](file:///c:/Users/arnaud.palatchi/OneDrive/- Groupe Astek/EXERCICE 5_VIBE CODING/doc-generator/src/core/App.js)
+Refine state management if needed for auto-save functionality.
+
+#### [MODIFY] [TemplateService.js](file:///c:/Users/arnaud.palatchi/OneDrive/- Groupe Astek/EXERCICE 5_VIBE CODING/doc-generator/src/core/TemplateService.js)
+- Add "Compte-Rendu de Réunion" (Word).
+- Add "Spécifications Fonctionnelles" (Word).
+- Update existing templates to support multiple formats (PDF + Word/PPTX).
+
+---
+
+### [Generators]
+
+#### [NEW] [PdfGenerator.js](file:///c:/Users/arnaud.palatchi/OneDrive/- Groupe Astek/EXERCICE 5_VIBE CODING/doc-generator/src/generators/PdfGenerator.js)
+Implement PDF generation using `jspdf`.
+
+#### [MODIFY] [GeneratorFactory.js](file:///c:/Users/arnaud.palatchi/OneDrive/- Groupe Astek/EXERCICE 5_VIBE CODING/doc-generator/src/generators/GeneratorFactory.js)
+- Integrate `PdfGenerator`.
+- Update [sendEmail](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/src/generators/GeneratorFactory.js#44-53) logic to use `apalatchi@outlook.fr` as the primary recipient.
+
+---
+
+### [UI Components]
+
+#### [MODIFY] [GeneratorForm.js](file:///c:/Users/arnaud.palatchi/OneDrive/- Groupe Astek/EXERCICE 5_VIBE CODING/doc-generator/src/components/GeneratorForm.js)
+- Implement Auto-save to `localStorage`.
+- Add Preview functionality for the selected template.
+
+#### [MODIFY] [Dashboard.js](file:///c:/Users/arnaud.palatchi/OneDrive/- Groupe Astek/EXERCICE 5_VIBE CODING/doc-generator/src/components/Dashboard.js)
+- Improve visual layout of template cards.
+- Add "History" section for recently generated documents.
+
+## Verification Plan
+
+### Automated Tests
+- Run `npm run dev` (or use the provided [start_server.ps1](file:///c:/Users/arnaud.palatchi/OneDrive%20-%20Groupe%20Astek/EXERCICE%205_VIBE%20CODING/doc-generator/start_server.ps1)) to verify the dev server starts correctly.
+- Check browser console for any library loading errors.
+
+### Manual Verification
+1.  **PDF Export**: Test "Note de Cadrage" PDF export and verify quality.
+2.  **New Templates**: Create a "Meeting Minutes" document and verify the generated `.docx` file.
+3.  **Auto-save**: Type into a form, refresh, and ensure data is restored.
+4.  **Email Recipient**: Click "Send Email" and verify `apalatchi@outlook.fr` is the 'To' address in the mail client.
+

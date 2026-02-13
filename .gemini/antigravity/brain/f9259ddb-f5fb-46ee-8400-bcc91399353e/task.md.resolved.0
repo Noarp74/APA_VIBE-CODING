@@ -1,0 +1,33 @@
+# Task: VibeDocs Implementation
+
+- [ ] Project Setup & Core Structure
+    - [/] Create `task.md` and `implementation_plan.md` [/]
+    - [ ] Initialize Vite project with Vanilla JS [/]
+    - [ ] Setup folder structure (src/assets, src/components, src/services, src/templates) [/]
+- [ ] Design System & UI Development
+    - [ ] Create `index.css` with Glassmorphism tokens and global styles [/]
+    - [ ] Build Dashboard UI (Modern, Premium aesthetic) [/]
+    - [ ] Implement Sidebar/Navigation [/]
+- [ ] Document Generation Engine
+    - [ ] Setup Factory Pattern for Document Generation [/]
+    - [ ] Integrate `jspdf` for PDF generation [/]
+    - [ ] Integrate `docx` for Word generation [/]
+    - [ ] Integrate `pptxgenjs` for PowerPoint generation [/]
+    - [ ] Integrate `exceljs` for Excel generation [/]
+- [ ] Template Implementation
+    - [ ] Design data structure for templates [/]
+    - [ ] Implement "Note de Cadrage" template [/]
+    - [ ] Implement "Plan de Management de Projet (PMP)" template [/]
+    - [ ] Implement "Présentation COPIL" template [/]
+    - [ ] Implement "Roadmap Technique" template [/]
+    - [ ] Implement "Compte-Rendu de Réunion" template [/]
+- [ ] Smart Forms & Data Management
+    - [ ] Build dynamic form component [/]
+    - [ ] Implement Auto-save to `localStorage` [/]
+    - [ ] Implement Preview functionality [/]
+- [ ] Email Integration
+    - [ ] Implement email sending logic (using a client-side mailto or a mock service if specified, but AGENTS.md says "envoi ... via un email", might need EmailJS or similar for real sending without backend) [/]
+- [ ] Verification & Testing
+    - [ ] Verify each document format generation [/]
+    - [ ] Test form persistence and responsiveness [/]
+    - [ ] Final UI Polish [/]
